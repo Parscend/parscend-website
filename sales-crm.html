@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parscend — Automated Input. Elevated Sales.</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a3a6b'/><text y='78' x='50' text-anchor='middle' font-size='72' font-family='Arial' font-weight='bold' fill='%236fbf96'>P</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a3a6b;
+  --green: #6fbf96;
+  --green-light: #a8dbbe;
+  --white: #ffffff;
+  --off: #f4f7fb;
+  --gray: #5a6a7e;
+  --lgray: #e0eaf4;
+  --amber: #e0a458;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Sora', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
+
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 1000;
+  background: var(--white); color: var(--navy); padding: 12px 20px;
+  font-weight: 700; font-size: 14px; border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(26,58,107,.96); backdrop-filter: blur(12px);
+  padding: 14px 48px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(111,191,150,.15);
+}
+.nav-left { display: flex; align-items: center; gap: 16px; }
+.nav-home-link { color: rgba(255,255,255,.55); font-size: 12px; text-decoration: none; border-right: 1px solid rgba(255,255,255,.15); padding-right: 16px; }
+.nav-home-link:hover { color: rgba(255,255,255,.85); }
+.nav-logo { color: var(--green); font-size: 22px; font-weight: 800; letter-spacing: 3px; }
+.nav-slogan { color: rgba(255,255,255,.5); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+.nav-cta { background: var(--green); color: var(--navy); padding: 8px 22px; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: .5px; transition: opacity .2s; }
+.nav-cta:hover { opacity: .85; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 120px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; opacity: .04;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(111,191,150,1) 40px, rgba(111,191,150,1) 41px),
+                    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(111,191,150,1) 40px, rgba(111,191,150,1) 41px);
+}
+.hero-glow {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(111,191,150,.12) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 780px; }
+.hero-tag {
+  display: inline-block; background: rgba(111,191,150,.15); border: 1px solid rgba(111,191,150,.3);
+  color: var(--green); font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 28px;
+  font-family: 'DM Mono', monospace;
+}
+.hero h1 {
+  font-size: clamp(38px, 6vw, 68px); font-weight: 800; color: var(--white);
+  line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px;
+}
+.hero h1 span { color: var(--green); }
+.hero p {
+  font-size: 18px; color: rgba(255,255,255,.68); line-height: 1.7;
+  max-width: 560px; margin: 0 auto 40px; font-weight: 300;
+}
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--green); color: var(--navy); padding: 14px 32px;
+  border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none;
+  letter-spacing: .3px; transition: all .2s; display: inline-block;
+}
+.btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--white); padding: 14px 32px;
+  border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.2); transition: all .2s; display: inline-block;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.05); }
+.hero-scroll {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  color: rgba(255,255,255,.3); font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; font-family: 'DM Mono', monospace;
+  animation: bounce 2s ease infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* HOW IT WORKS */
+.section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  color: var(--green); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 12px;
+}
+.section h2 {
+  font-size: clamp(28px, 4vw, 44px); font-weight: 800; color: var(--navy);
+  line-height: 1.15; margin-bottom: 16px; letter-spacing: -.5px;
+}
+.section .lead { font-size: 16px; color: var(--gray); line-height: 1.7; max-width: 560px; margin-bottom: 60px; }
+
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 56px; }
+.path-card {
+  background: var(--off); border: 1px solid var(--lgray); border-radius: 14px; padding: 30px 26px;
+  transition: border-color .3s, transform .3s;
+}
+.path-card:hover { border-color: var(--green); transform: translateY(-4px); }
+.path-badge {
+  display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+  background: rgba(111,191,150,.15); color: #3f8a63; margin-bottom: 16px;
+}
+.path-card h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+.path-card p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.step-card {
+  background: var(--off); border-radius: 12px; padding: 28px 22px;
+  position: relative; border: 1px solid var(--lgray);
+  transition: border-color .3s, transform .3s;
+}
+.step-card:hover { border-color: var(--green); transform: translateY(-4px); }
+.step-num {
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+  color: var(--green); letter-spacing: 1px; margin-bottom: 16px;
+}
+.step-icon {
+  width: 44px; height: 44px; background: var(--navy); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; font-size: 20px;
+}
+.step-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.step-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+.step-arrow {
+  position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+  color: var(--green); font-size: 18px; z-index: 2;
+}
+.step-card:last-child .step-arrow { display: none; }
+
+/* WHY */
+.why-section { background: var(--navy); padding: 100px 48px; }
+.why-inner { max-width: 1100px; margin: 0 auto; }
+.why-section .section-tag { color: var(--green); }
+.why-section h2 { color: var(--white); }
+.why-section .lead { color: rgba(255,255,255,.58); }
+.benefits { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+.benefit {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(111,191,150,.15);
+  border-radius: 12px; padding: 28px 24px;
+  transition: background .3s, border-color .3s;
+}
+.benefit:hover { background: rgba(111,191,150,.06); border-color: rgba(111,191,150,.3); }
+.benefit-icon { font-size: 28px; margin-bottom: 14px; }
+.benefit h3 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.benefit p { font-size: 13px; color: rgba(255,255,255,.58); line-height: 1.6; }
+
+/* CTA BAND */
+.cta-band { background: var(--green); padding: 72px 48px; text-align: center; }
+.cta-band h2 { font-size: clamp(24px,4vw,40px); font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+.cta-band p { font-size: 16px; color: rgba(26,58,107,.75); margin-bottom: 32px; }
+.btn-dark { background: var(--navy); color: var(--white); padding: 14px 36px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-block; transition: opacity .2s; }
+.btn-dark:hover { opacity: .85; }
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 40px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+  border-top: 1px solid rgba(111,191,150,.1);
+}
+.footer-logo { color: var(--green); font-size: 18px; font-weight: 800; letter-spacing: 3px; }
+.footer-info { font-size: 11px; color: rgba(255,255,255,.35); line-height: 1.7; }
+.footer-info a { color: rgba(255,255,255,.55); text-decoration: underline; }
+.footer-contact { font-size: 12px; color: rgba(255,255,255,.4); }
+.footer-contact a { color: var(--green); text-decoration: none; }
+
+/* ANIMATIONS */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-slogan { display: none; }
+  .section { padding: 70px 24px; }
+  .paths { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step-arrow { display: none; }
+  .benefits { grid-template-columns: 1fr; }
+  .why-section { padding: 70px 24px; }
+  footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="nav-home-link">← Parscend Home</a>
+    <div>
+      <div class="nav-logo">PARSCEND</div>
+      <div class="nav-slogan">Automated Input. Elevated Sales.</div>
+    </div>
+  </div>
+  <a href="#" class="nav-cta js-mailto">Get Started</a>
+</nav>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-tag">AI-Powered Sales Automation</div>
+    <h1>Forward the email.<br><span>Or don't. We handle it either way.</span></h1>
+    <p>Parscend automatically parses your RFQ emails, assigns quote numbers, logs everything to your dashboard, and confirms receipt. Forward it to us, or connect your inbox directly and skip that step too — either way, your team focuses on winning business, not entering data.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary js-mailto">Request a Demo</a>
+      <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore ↓</div>
+</section>
+
+<div class="section" id="how-it-works">
+  <div class="fade-in">
+    <div class="section-tag">How It Works</div>
+    <h2>Two ways in.<br>Zero manual entry either way.</h2>
+    <p class="lead">Your sales team can keep doing what they already do — forwarding emails. Or skip that step entirely with a direct inbox connection. Parscend handles everything else automatically.</p>
+  </div>
+  <div class="paths fade-in">
+    <div class="path-card">
+      <div class="path-badge">Option A — Forward</div>
+      <h3>Keep Your Current Habit</h3>
+      <p>Your team forwards RFQ emails to a dedicated Parscend address, exactly like today. One extra click, nothing else changes.</p>
+    </div>
+    <div class="path-card">
+      <div class="path-badge">Option B — Auto-Connect</div>
+      <h3>Skip Forwarding Entirely</h3>
+      <p>Connect your inbox directly and Parscend detects and parses RFQs automatically as they arrive — no forwarding, no data entry, nothing for your team to remember.</p>
+    </div>
+  </div>
+  <div class="steps fade-in">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon" aria-hidden="true">📨</div>
+      <h3>Customer Sends RFQ</h3>
+      <p>A customer emails your salesperson with a request for quote — parts, quantities, due dates.</p>
+      <div class="step-arrow" aria-hidden="true">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon" aria-hidden="true">⚡</div>
+      <h3>Forwarded or Auto-Detected</h3>
+      <p>Either your team forwards it, or — if connected directly — Parscend picks it up on its own.</p>
+      <div class="step-arrow" aria-hidden="true">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon" aria-hidden="true">🤖</div>
+      <h3>AI Parses & Logs</h3>
+      <p>Parscend extracts every key detail, assigns a quote number, and logs it to your live dashboard instantly.</p>
+      <div class="step-arrow" aria-hidden="true">›</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon" aria-hidden="true">✅</div>
+      <h3>Confirmation Sent</h3>
+      <p>Your salesperson receives an automatic confirmation with their quote number — closed loop, zero follow-up needed.</p>
+    </div>
+  </div>
+</div>
+
+<div class="why-section">
+  <div class="why-inner">
+    <div class="fade-in">
+      <div class="section-tag">Why Parscend</div>
+      <h2 style="color:white">Built for sales teams.<br>Designed for scale.</h2>
+      <p class="lead">Every feature exists to solve one problem — your sales team is spending time on data entry instead of closing business.</p>
+    </div>
+    <div class="benefits fade-in">
+      <div class="benefit">
+        <div class="benefit-icon" aria-hidden="true">📊</div>
+        <h3>Live Quote Dashboard</h3>
+        <p>Every RFQ your team handles — organized, numbered, searchable, and tracked with pipeline value in real time.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon" aria-hidden="true">🔗</div>
+        <h3>CRM Ready</h3>
+        <p>Push opportunities directly to Membrain, Salesforce, or your CRM of choice with one click — no double entry.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon" aria-hidden="true">📎</div>
+        <h3>Attachment Parsing</h3>
+        <p>PDFs, images, Excel files — Parscend reads them all and extracts the data automatically using vision AI.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon" aria-hidden="true">🖥️</div>
+        <h3>Connected Office Dashboard</h3>
+        <p>Pair with Office Hub, a connected online dashboard that talks directly to your CRM data for a full view beyond just quotes.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon" aria-hidden="true">🔒</div>
+        <h3>Your Data, Your Dashboard</h3>
+        <p>Each client gets a private, branded dashboard. Your RFQ data is never shared and fully exported on request.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon" aria-hidden="true">📈</div>
+        <h3>Pipeline Visibility</h3>
+        <p>See your total open opportunity value at a glance. Know what's in your pipeline without opening a single spreadsheet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2>Ready to stop entering data?</h2>
+  <p>Contact us to see a live demo and get your platform configured.</p>
+  <a href="#" class="btn-dark js-mailto">Contact Parscend →</a>
+</div>
+</main>
+
+<footer>
+  <div>
+    <div class="footer-logo">PARSCEND</div>
+  </div>
+  <div class="footer-info" style="text-align:center">
+    Automated Input. Elevated Sales.<br>
+    <span style="color:rgba(255,255,255,.25);font-size:10px">© 2026 Parscend. All rights reserved. · <a href="privacy-policy.html">Privacy Policy</a></span>
+  </div>
+  <div class="footer-contact">
+    <a href="#" class="js-mailto js-mailto-text"></a><br>
+    <span>parscend.com</span>
+  </div>
+</footer>
+
+<script>
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); });
+</script>
+<script src="cookie-consent.js"></script>
+<script src="contact-email.js"></script>
+</body>
+</html>
